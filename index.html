@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zulvi Sumarna | Software Engineer</title>
+
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<nav class="nav">
+    <div class="container nav-content">
+        <h2 class="logo">Zulvi<span>.</span></h2>
+
+        <div class="nav-menu">
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+        <div class="nav-action">
+            <a href="#cv" class="btn-primary">View CV</a>
+            <div class="menu-toggle" id="menuToggle">
+                <i class='bx bx-menu'></i>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="container hero-container">
+        <div class="hero-text">
+            <h1>
+                Software Engineer<br>
+                Building <span>Meaningful Digital Solutions</span>
+            </h1>
+            <p>
+                I turn ideas into reliable systems and applications that solve real-world problems.
+            </p>
+            <div class="hero-btn">
+                <a href="#cv" class="btn-primary">View CV</a>
+                <a href="#contact" class="btn-secondary">Contact Me</a>
+            </div>
+        </div>
+        <div class="hero-img">
+            <img src="assets/image/zulvi1.jpeg" alt="Zulvi">
+        </div>
+    </div>
+</section>
+
+<section id="about" class="section about">
+    <div class="container about-container">
+        <div class="about-text">
+            <h2>About Me</h2>
+            <p class="highlight">
+                I'm not just building software — I'm building solutions that matter.
+            </p>
+            <p>
+                I am a Software Engineer who enjoys turning complex ideas into simple, 
+                efficient, and scalable systems.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="section contact">
+    <div class="container">
+        <h2>Let's Work Together</h2>
+        <div class="contact-links">
+            <a href="mailto:zulvisumarna@gmail.com" target="_blank">
+                <i class='bx bx-envelope'></i>
+                <span>Email</span>
+            </a>
+            <a href="https://zulvisumarna12.github.io/porto/" target="_blank">
+                <i class='bx bx-globe'></i>
+                <span>Portfolio</span>
+            </a>
+            <a href="https://www.linkedin.com/in/zulvi-sumarna" target="_blank">
+                <i class='bx bxl-linkedin'></i>
+                <span>LinkedIn</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Zulvi Sumarna — Software Engineer</p>
+</footer>
+
+<div id="cvModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Curriculum Vitae</h3>
+            <span class="close-modal">&times;</span>
+        </div>
+        <div class="modal-body">
+            <iframe src="assets/CVZULVISUMARNA.pdf" frameborder="0"></iframe>
+        </div>
+    </div>
+</div>
+
+<script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navMenu = document.querySelector(".nav-menu");
+    const modal = document.getElementById("cvModal");
+    const closeBtn = document.querySelector(".close-modal");
+    const viewCvBtns = document.querySelectorAll('a[href="#cv"]');
+
+    // Navigasi Mobile
+    menuToggle.addEventListener("click", () => {
+        navMenu.classList.toggle("active");
+    });
+
+    // Buka Modal CV
+    viewCvBtns.forEach(btn => {
+        btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            modal.style.display = "block";
+            navMenu.classList.remove("active"); 
+            document.body.style.overflow = "hidden"; 
+        });
+    });
+
+    // Tutup Modal
+    closeBtn.onclick = () => {
+        modal.style.display = "none";
+        document.body.style.overflow = "auto";
+    }
+
+    window.onclick = (event) => {
+        if (event.target == modal) {
+            modal.style.display = "none";
+            document.body.style.overflow = "auto";
+        }
+    }
+</script>
+
+</body>
+</html>
